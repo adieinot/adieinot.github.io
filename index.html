@@ -150,7 +150,7 @@ details p{padding:0 0 20px;max-width:64ch;white-space:pre-line}
 .vtool{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;margin-bottom:14px}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sw{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.sw input{width:21px;height:21px;accent-color:var(--olive);margin:0}
-/* להתייעץ עם אמא */
+/* לשלוח למי שאוהבים */
 .pk{width:100%;margin-top:10px}.btn.pk[aria-pressed=true],.btn.pk[aria-pressed=true]:hover{background:var(--olive);color:#fff}.pk[aria-pressed=true] .ic{fill:currentColor}
 .askbar{position:sticky;bottom:0;z-index:16;background:var(--cream);border-top:1px solid var(--beige);padding:12px var(--gut)}
 .askbar .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
@@ -292,9 +292,9 @@ $('q').addEventListener('input',e=>{F.q=e.target.value;draw()});
 for(const i of['clr','clr2'])$(i).addEventListener('click',()=>{F={q:'',p:'',c:'',s:''};$('q').value='';draw()});
 
 /* שמורים */
-/* להתייעץ עם אמא: הקישור מכיל רק את מספרי הדגמים, והתשובה חוזרת בוואטסאפ */
+/* לשלוח למי שאוהבים: הקישור מכיל רק את מספרי הדגמים, והתשובה חוזרת בוואטסאפ */
 const SITE='https://adieinot.github.io/',share=t=>`https://wa.me/?text=${encodeURIComponent(t)}`;
-const momBtn=S=>`<a class="btn o" target="_blank" rel="noopener" data-tr="ask-send" href="${share(`אנחנו מתלבטים איזו הזמנה לבחור לחתונה ❤️\n${S.length===1?'זו ההזמנה שאהבנו':'אלה ההזמנות שאהבנו'}, אשמח לשמוע מה דעתך:\n${SITE}#ask-${S.map(m=>m.n).join('-')}`)}">להתייעץ עם אמא</a>`;
+const momBtn=S=>`<a class="btn o" target="_blank" rel="noopener" data-tr="ask-send" href="${share(`אנחנו מתלבטים איזו הזמנה לבחור לחתונה ❤️\n${S.length===1?'זו ההזמנה שאהבנו':'אלה ההזמנות שאהבנו'}, אשמח לשמוע מה דעתך:\n${SITE}#ask-${S.map(m=>m.n).join('-')}`)}">לשלוח למי שאוהבים</a>`;
 let askH='',askL=[],picks={};try{picks=JSON.parse(localStorage.adiPicks||'{}')||{}}catch{}
 const drawAsk=()=>{const P=(picks[askH]||[]).filter(n=>askL.includes(n)),k=P.length;
 $('askg').innerHTML=askL.map(n=>{const m=by[n],v=vis(m)[0],on=P.includes(n);return `<li class="card"><a href="#m-${n}" data-v="${v.i}"><span class="im"><img src="${dir(v.i)}${v.i}.webp" width="900" height="600" alt="הזמנה בדגם ${m.c}: ${m.d}"></span><b>${m.t}</b><small>${m.c}</small></a><button class="btn o pk" data-p="${n}" aria-pressed="${on}" aria-label="אהבתי את ${m.t}">${HEART}אהבתי</button></li>`}).join('');
@@ -412,10 +412,10 @@ $('yr').textContent=new Date().getFullYear();
 const GC='https://adigenzer.goatcounter.com/count',gcq=[];
 const track=(path,title,event)=>{const h={path,title,event:!!event};if(track.on)h.referrer='';track.on=true;if(window.goatcounter?.count)window.goatcounter.count(h);else if(gcq.length<50)gcq.push(h)};
 if(location.protocol==='https:'&&!/claude/.test(location.hostname)){window.goatcounter={no_onload:true};const s=document.createElement('script');s.async=true;s.dataset.goatcounter=GC;s.src='https://gc.zgo.at/count.js';s.onload=()=>gcq.splice(0).forEach(h=>window.goatcounter.count(h));document.head.append(s)}
-const TV={home:'עמוד הבית',catalog:'קטלוג',verses:'פסוקים',saved:'השמורים',swipe:'החלקה בין השמורים',ask:'דף ההתייעצות של אמא'};let lastT='';
+const TV={home:'עמוד הבית',catalog:'קטלוג',verses:'פסוקים',saved:'השמורים',swipe:'החלקה בין השמורים',ask:'הדף של מי שאוהבים'};let lastT='';
 const seen=(v,m)=>{const k=v==='model'?'model-'+m.n:v;if(k===lastT)return;lastT=k;track('/'+k,v==='model'?`דגם ${m.n}: ${m.t} (${m.c})`:TV[v])};
 document.addEventListener('click',e=>{const b=e.target.closest('.hrt');if(b){const m=by[b.dataset.n];if(saved.includes(m.n))track('like-'+m.n,`לב לדגם ${m.n}: ${m.t} (${m.c})`,true);return}
-const h=e.target.closest('a[href]')?.href||'';const tr=e.target.closest('a[data-tr]')?.dataset.tr;if(tr)track(tr,tr==='ask-send'?'שליחה לאמא':'תשובה מאמא',true);else if(h.startsWith('https://wa.me/'))track('whatsapp','לחיצה על וואטסאפ',true);else if(h.startsWith('https://docs.google.com/forms/'))track('form','לחיצה על מילוי הטופס',true);else if(h.includes('instagram.com/'))track('instagram','לחיצה על אינסטגרם',true);else if(h.includes('facebook.com/'))track('facebook','לחיצה על פייסבוק',true)});
+const h=e.target.closest('a[href]')?.href||'';const tr=e.target.closest('a[data-tr]')?.dataset.tr;if(tr)track(tr,tr==='ask-send'?'שליחה למי שאוהבים':'תשובה ממי שאוהבים',true);else if(h.startsWith('https://wa.me/'))track('whatsapp','לחיצה על וואטסאפ',true);else if(h.startsWith('https://docs.google.com/forms/'))track('form','לחיצה על מילוי הטופס',true);else if(h.includes('instagram.com/'))track('instagram','לחיצה על אינסטגרם',true);else if(h.includes('facebook.com/'))track('facebook','לחיצה על פייסבוק',true)});
 
 /* ניווט */
 const V=['home','verses','catalog','swipe','ask','saved','model'];let cur='';
