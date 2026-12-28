@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <title>עדי גנזר עינות</title>
-<meta name="claude:search" content="A Hebrew website for a wedding invitation designer. Visitors browse a searchable catalog of 103 watercolor invitation models, filter by theme, color and shape, open a model to see its colors and similar ones, save favorites, browse 46 verses and quotes by topic and copy them, answer a five-question quiz, and continue to a form or WhatsApp. White, cream, lilac and olive look with large invitation photos.">
+<meta name="claude:search" content="A Hebrew website for a wedding invitation designer. Visitors browse a searchable catalog of 103 watercolor invitation models, filter by theme, color and shape, open a model to see its colors and similar ones, save favorites, browse 46 verses and quotes by topic and copy them, answer a five-question quiz, swipe through their saved models to narrow them down, send them to family for an opinion, and continue to a form or WhatsApp. White, cream, lilac and olive look with large invitation photos.">
 <meta name="description" content="עדי גנזר עינות, עיצוב גרפי והזמנות לחתונה. קטלוג הזמנות מאוירות, סדר העבודה, המלצות ותשובות לשאלות.">
 <meta property="og:type" content="website"><meta property="og:locale" content="he_IL">
-<meta property="og:url" content="https://adieinot.github.io/"><meta property="og:image" content="https://adieinot.github.io/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://adieinot.github.io/">
 <meta property="og:title" content="עדי גנזר עינות, הזמנות לחתונה ומיתוג משלים">
 <meta property="og:description" content="קטלוג הזמנות מאוירות לחתונה, סדר העבודה, המלצות ותשובות לשאלות.">
+<meta property="og:url" content="https://adieinot.github.io/"><meta property="og:image" content="https://adieinot.github.io/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://adieinot.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d6a39'/%3E%3Ctext x='32' y='46' font-size='42' font-family='Arial' text-anchor='middle' fill='%23f5f1e9'%3E%D7%A2%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Frank+Ruhl+Libre:wght@400;500&display=swap">
@@ -150,6 +150,27 @@ details p{padding:0 0 20px;max-width:64ch;white-space:pre-line}
 .vtool{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;margin-bottom:14px}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sw{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.sw input{width:21px;height:21px;accent-color:var(--olive);margin:0}
+/* להתייעץ עם אמא */
+.pk{width:100%;margin-top:10px}.btn.pk[aria-pressed=true],.btn.pk[aria-pressed=true]:hover{background:var(--olive);color:#fff}.pk[aria-pressed=true] .ic{fill:currentColor}
+.askbar{position:sticky;bottom:0;z-index:16;background:var(--cream);border-top:1px solid var(--beige);padding:12px var(--gut)}
+.askbar .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.asking .fl{display:none}
+/* החלקה */
+.sm{max-width:620px;margin-inline:auto}
+.fin .sm{max-width:none}
+.dk1{position:relative;margin-top:20px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sc{background:#fff;border:1px solid var(--beige);border-radius:12px;overflow:hidden}
+.sc img{width:100%;aspect-ratio:3/2;object-fit:cover;pointer-events:none}
+.sc div{padding:14px 18px 16px}.sc b{display:block;font-size:22px;line-height:1.25;color:var(--olive)}
+.sc.back{position:absolute;inset:0;transform:scale(.96) translateY(14px)}
+.sc.top1{position:relative;cursor:grab;will-change:transform}
+.stamp{position:absolute;top:18px;background:#fff;border-radius:6px;padding:4px 16px;font-size:20px;font-weight:700;opacity:0;pointer-events:none}
+.stamp.y{left:18px;color:var(--olive)}.stamp.n{right:18px;color:var(--soft)}
+.sbtn{direction:ltr;display:flex;justify-content:center;align-items:center;gap:22px;margin-top:34px}
+.sbtn button{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--olive);background:#fff;display:grid;place-items:center;padding:0;color:var(--olive)}
+.sbtn button:hover{background:var(--cream)}.sbtn .ic{width:30px;height:30px}
+.sbtn #sy{background:var(--olive);color:#fff}.sbtn #sy:hover{background:var(--olive-d)}
+.sbtn #su{width:48px;height:48px;border-color:var(--beige)}.sbtn #su .ic{width:22px;height:22px}.sbtn #su:disabled{opacity:.35;cursor:default}
 @media(max-width:1280px){nav{display:none;position:absolute;top:100%;inset-inline:0;background:#fff;border-bottom:1px solid var(--beige);flex-direction:column;padding:10px var(--gut) 18px}nav.open{display:flex}nav a{min-height:48px;font-size:18px}#menu{display:grid}header .in{gap:10px}.sv{margin-inline-start:auto}}
 @media(max-width:900px){.steps,.themes{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz,.faq,.set,.model,.end .in,.vs{grid-template-columns:minmax(0,1fr)}}
 .mb{display:none}
@@ -206,6 +227,11 @@ details p{padding:0 0 20px;max-width:64ch;white-space:pre-line}
 <div class="empty" id="vnone" hidden><h3>לא מצאתי פסוק שמתאים לחיפוש</h3><p>אפשר לנסות מילה אחרת או נושא אחר.</p><div class="row"><button class="btn" id="vclr">לכל הפסוקים</button></div></div></div></section>
 </main>
 
+<main id="v-swipe" hidden><section class="band top"><div class="in"><a class="link" href="#saved">חזרה להזמנות ששמרתם</a><div class="sm"><h2 tabindex="-1">מה נשאר ומה יורד?</h2><p class="lead" id="slead">החליקו ימינה כדי להשאיר, ושמאלה כדי להוריד מהשמורים. אפשר גם בכפתורים.</p></div><div id="deck"></div></div></section></main>
+
+<main id="v-ask" hidden><section class="band top"><div class="in"><h2 tabindex="-1">עוזרים לבחור הזמנה לחתונה</h2><p class="lead">שלחו לכם כמה הזמנות שאהבו, ורוצים לשמוע מה דעתכם. סמנו "אהבתי" על מה שהכי יפה בעיניכם, ובסוף שלחו להם את התשובה בוואטסאפ. לחיצה על תמונה פותחת אותה בגדול.</p><ul class="grid" id="askg" style="margin-top:30px"></ul></div></section>
+<div class="askbar"><div class="in"><b id="askn" aria-live="polite"></b><a class="btn" id="asks" target="_blank" rel="noopener">לשלוח להם את התשובה</a></div></div></main>
+
 <main id="v-saved" hidden><section class="band top"><div class="in"><h2 tabindex="-1">ההזמנות ששמרתם</h2><p class="lead" id="savet"></p><div class="row" style="margin:22px 0 34px" id="saveb"></div><ul class="grid" id="saveg"></ul></div></section></main>
 <main id="v-model" hidden></main>
 
@@ -219,7 +245,6 @@ details p{padding:0 0 20px;max-width:64ch;white-space:pre-line}
 {
 /* false = להציג רק דגמים שכבר פורסמו */
 const SHOW_UNPUBLISHED=true;
-const dir=i=>parseInt(i)>36?'img2/':'img/';
 const PHONE='972556606160';
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSe_nlIqgXlatPX1GpW3Hn0YSd3_aHb3xVzYjK8e8e6bXoCyYQ/viewform?usp=pp_url&entry.1364525959=';
 const $=i=>document.getElementById(i);
@@ -231,6 +256,7 @@ const THEMES=[['P','פרחים ועלים','78'],['N','טבע ונוף','48'],['
 const COLORS=[['R','ורוד וסגול','#b79ac4'],['B','תכלת וכחול','#8fb4cc'],['G','ירוק','#8b9a63'],['F','בורדו, חום וכתום','#a9563f'],['Z','זהב וצהוב','#dcb95c']];
 const SHAPES=[['q','ריבוע'],['t','מלבן'],['w','לרוחב']];
 
+const dir=i=>parseInt(i)>36?'img2/':'img/';
 /* שמורים */
 let saved=[];try{saved=JSON.parse(localStorage.adiSaved||'[]').filter(n=>by[n])}catch{}
 const mark=()=>{$('svn').textContent=saved.length;$('sv').classList.toggle('on',saved.length>0);document.querySelectorAll('.hrt').forEach(b=>{const on=saved.includes(+b.dataset.n);b.setAttribute('aria-pressed',on)})};
@@ -266,13 +292,53 @@ $('q').addEventListener('input',e=>{F.q=e.target.value;draw()});
 for(const i of['clr','clr2'])$(i).addEventListener('click',()=>{F={q:'',p:'',c:'',s:''};$('q').value='';draw()});
 
 /* שמורים */
+/* להתייעץ עם אמא: הקישור מכיל רק את מספרי הדגמים, והתשובה חוזרת בוואטסאפ */
+const SITE='https://adieinot.github.io/',share=t=>`https://wa.me/?text=${encodeURIComponent(t)}`;
+const momBtn=S=>`<a class="btn o" target="_blank" rel="noopener" data-tr="ask-send" href="${share(`אנחנו מתלבטים איזו הזמנה לבחור לחתונה ❤️\n${S.length===1?'זו ההזמנה שאהבנו':'אלה ההזמנות שאהבנו'}, אשמח לשמוע מה דעתך:\n${SITE}#ask-${S.map(m=>m.n).join('-')}`)}">להתייעץ עם אמא</a>`;
+let askH='',askL=[],picks={};try{picks=JSON.parse(localStorage.adiPicks||'{}')||{}}catch{}
+const drawAsk=()=>{const P=(picks[askH]||[]).filter(n=>askL.includes(n)),k=P.length;
+$('askg').innerHTML=askL.map(n=>{const m=by[n],v=vis(m)[0],on=P.includes(n);return `<li class="card"><a href="#m-${n}" data-v="${v.i}"><span class="im"><img src="${dir(v.i)}${v.i}.webp" width="900" height="600" alt="הזמנה בדגם ${m.c}: ${m.d}"></span><b>${m.t}</b><small>${m.c}</small></a><button class="btn o pk" data-p="${n}" aria-pressed="${on}" aria-label="אהבתי את ${m.t}">${HEART}אהבתי</button></li>`}).join('');
+$('askn').textContent=k?(k===1?'סימנתם הזמנה אחת':`סימנתם ${k} הזמנות`):'עוד לא סימנתם הזמנה';$('asks').hidden=!k;
+$('asks').href=share(`${k===1?'זו ההזמנה שהכי אהבתי':'אלה ההזמנות שהכי אהבתי'} ❤️\n`+P.map(n=>`• ${by[n].c} (${by[n].t})\n${SITE}#m-${n}`).join('\n'))};
+$('askg').addEventListener('click',e=>{const b=e.target.closest('.pk');if(!b)return;const n=+b.dataset.p,P=picks[askH]||[];picks[askH]=P.includes(n)?P.filter(x=>x!==n):[...P,n];try{localStorage.adiPicks=JSON.stringify(picks)}catch{}drawAsk();$('askg').querySelector(`[data-p="${n}"]`).focus({preventScroll:true})});
+$('asks').dataset.tr='ask-reply';
+
 const drawSaved=()=>{const S=saved.map(n=>by[n]);$('savet').textContent=S.length?'אפשר לשלוח לי את הרשימה, ונחשוב יחד מה הכי מתאים לכם.':'עוד לא שמרתם הזמנות. בקטלוג, לחצו על הלב ליד כל דגם שאהבתם.';
-$('saveb').innerHTML=S.length?`<a class="btn" target="_blank" rel="noopener" href="${wa('היי עדי, אלה הדגמים שאהבתי באתר:\n'+S.map(m=>`• ${m.c} (${m.t})`).join('\n')+'\nאשמח להתייעץ איתך')}">לשלוח לעדי בוואטסאפ</a><a class="btn o" href="#catalog">להמשיך לחפש</a>`:'<a class="btn" href="#catalog">לקטלוג ההזמנות</a>';
+$('saveb').innerHTML=S.length?`<a class="btn" target="_blank" rel="noopener" href="${wa('היי עדי, אלה הדגמים שאהבתי באתר:\n'+S.map(m=>`• ${m.c} (${m.t})`).join('\n')+'\nאשמח להתייעץ איתך')}">לשלוח לעדי בוואטסאפ</a>${S.length>2?'<a class="btn o" href="#swipe">עזרו לי לבחור</a>':''}${momBtn(S)}<a class="link" href="#catalog">להמשיך לחפש</a>`:'<a class="btn" href="#catalog">לקטלוג ההזמנות</a>';
 $('saveg').innerHTML=S.map(m=>card(m)).join('');mark()};
+
+/* החלקה בין השמורים: ימינה משאיר, שמאלה מוריד. hist שומר את המיקום הקודם לביטול */
+let rnd=[],pos=0,hist=[],busy=false;
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const newRound=()=>{rnd=[...saved];pos=0;hist=[];drawDeck()};
+const face=(m,k)=>`<div class="sc ${k}"${k==='back'?' aria-hidden="true"':''}><img draggable="false" src="${dir(vis(m)[0].i)}${vis(m)[0].i}.webp" width="900" height="600" alt="הזמנה בדגם ${m.c}: ${m.d}"><div><b>${m.t}</b>דגם ${m.c}</div>${k==='back'?'':'<span class="stamp y">נשאר ❤️</span><span class="stamp n">יורד</span>'}</div>`;
+const UNDO='<svg class="ic" viewBox="0 0 24 24"><path d="M8.5 5L4.5 9l4 4"/><path d="M5 9h9a5.5 5.5 0 0 1 0 11h-3"/></svg>';
+const drawDeck=()=>{busy=false;const m=by[rnd[pos]],nx=by[rnd[pos+1]],S=saved.map(n=>by[n]),k=S.length;
+$('slead').hidden=!m;$('v-swipe').classList.toggle('fin',!m&&rnd.length>0);$('v-swipe').querySelector('h2').textContent=m||!rnd.length?'מה נשאר ומה יורד?':k===1?'יש לכם הזמנה ❤️':k?`נשארו ${k} הזמנות`:'לא נשארו הזמנות';
+$('deck').innerHTML=m?`<div class="sm"><div class="dk1">${nx?face(nx,'back'):''}${face(m,'top1')}</div>
+<div class="sbtn"><button id="sn" aria-label="להוריד מהשמורים"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="su" aria-label="ביטול הבחירה האחרונה" ${hist.length?'':'disabled'}>${UNDO}</button><button id="sy" aria-label="להשאיר בשמורים">${HEART}</button></div>
+<p style="text-align:center;margin-top:16px" aria-live="polite">${pos+1} מתוך ${rnd.length}</p></div>`
+:!rnd.length?'<div class="sm empty"><p>כדי לבחור בהחלקה, קודם סמנו בלב את הדגמים שאהבתם בקטלוג.</p><div class="row"><a class="btn" href="#catalog">לקטלוג ההזמנות</a></div></div>'
+:`<div class="sm"><p class="lead">${k?'אפשר לשלוח לי, ונמשיך משם יחד.':'אפשר לבטל את הבחירה האחרונה, או לחזור לקטלוג ולסמן דגמים אחרים.'}</p><div class="row" style="margin:22px 0 34px">${k?`<a class="btn" target="_blank" rel="noopener" href="${wa('היי עדי, אלה הדגמים שבחרנו באתר:\n'+S.map(m=>`• ${m.c} (${m.t})`).join('\n')+'\nאשמח להתייעץ איתך')}">לשלוח לעדי בוואטסאפ</a>`:'<a class="btn" href="#catalog">לקטלוג ההזמנות</a>'}${k?momBtn(S):''}${k>1?'<button class="btn o" id="sre">עוד סיבוב</button>':''}<button class="btn o" id="su">ביטול האחרון</button></div></div><ul class="grid">${S.map(m=>card(m)).join('')}</ul>`;
+if(m)drag($('deck').querySelector('.top1'));mark()};
+const act=yes=>{const m=by[rnd[pos]];if(!m||busy)return;busy=true;const el=$('deck').querySelector('.top1'),foc=document.activeElement?.id;
+el.querySelector(yes?'.y':'.n').style.opacity=1;
+const end=()=>{const at=saved.indexOf(m.n);hist.push([m.n,yes?-1:at]);if(!yes&&at>=0)flip(m.n);pos++;drawDeck();if(foc==='sy'||foc==='sn')($(foc)||$('v-swipe').querySelector('h2')).focus({preventScroll:true})};
+if(still.matches)return end();
+el.style.transition='transform .28s ease-in,opacity .28s';el.style.transform=`translateX(${yes?'':'-'}${innerWidth}px) rotate(${yes?14:-14}deg)`;el.style.opacity=.4;setTimeout(end,260)};
+const undo=()=>{if(busy)return;const h=hist.pop();if(!h)return;pos--;if(h[1]>=0&&!saved.includes(h[0])){flip(h[0]);saved.splice(h[1],0,saved.pop());try{localStorage.adiSaved=JSON.stringify(saved)}catch{}}drawDeck()};
+const drag=el=>{let x0=null,y0=0,dx=0;
+el.onpointerdown=e=>{if(busy||e.button)return;x0=e.clientX;y0=e.clientY;dx=0;el.setPointerCapture(e.pointerId);el.style.transition='none'};
+el.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px) rotate(${dx/28}deg)`;const o=Math.min(1,Math.abs(dx)/90);el.querySelector('.y').style.opacity=dx>0?o:0;el.querySelector('.n').style.opacity=dx<0?o:0};
+const up=ok=>()=>{if(x0===null)return;x0=null;if(ok&&Math.abs(dx)>80)act(dx>0);else{el.style.transition='transform .2s';el.style.transform='';el.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}};
+el.onpointerup=up(true);el.onpointercancel=up(false)};
+$('v-swipe').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='sy')act(true);else if(b.id==='sn')act(false);else if(b.id==='su')undo();else if(b.id==='sre')newRound()});
+addEventListener('keydown',e=>{if(cur!=='swipe'||e.ctrlKey||e.altKey||e.metaKey||e.target.closest?.('input'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();act(e.key==='ArrowRight')}});
 
 /* עמוד דגם */
 const model=(m,i)=>{const v=m.V.find(x=>x.i===i)||vis(m)[0],off=m.V.filter(x=>!x.i),shape={q:'ריבוע',t:'מלבן',w:'לרוחב'}[m.s];
-$('v-model').innerHTML=`<section class="band" style="padding-top:16px"><div class="in"><a class="link" href="#catalog" style="margin-bottom:10px">חזרה לקטלוג</a><div class="model"><div class="big"><img class="${v.r?'':'w'}" src="${dir(v.i)}${v.i}${v.r?'f':''}.webp" alt="הזמנה בדגם ${m.c}, ${v.l}"></div>
+$('v-model').innerHTML=`<section class="band" style="padding-top:16px"><div class="in"><a class="link" href="#${askH||'catalog'}" style="margin-bottom:10px">${askH?'חזרה להזמנות ששלחו לכם':'חזרה לקטלוג'}</a><div class="model"><div class="big"><img class="${v.r?'':'w'}" src="${dir(v.i)}${v.i}${v.r?'f':''}.webp" alt="הזמנה בדגם ${m.c}, ${v.l}"></div>
 <div class="info"><div class="ttl"><button class="hrt" data-n="${m.n}" aria-pressed="false" aria-label="שמירת הדגם ${m.c}">${HEART}</button>${m.u?'':'<em class="new">חדש</em>'}<h2 tabindex="-1">${m.t}</h2><p style="font-size:19px;margin-top:6px">דגם ${m.c}</p></div><p>${m.d}. צורה: ${shape}.</p>
 ${m.V.length>1?`<div><h3>הגרסאות של הדגם</h3>${vis(m).length>1?`<div class="vars">${vis(m).map(x=>`<button data-i="${x.i}" aria-pressed="${x===v}"><img src="${dir(x.i)}${x.i}.webp" width="900" height="600" alt="">${x.l}</button>`).join('')}</div>`:''}${off.length?`<p style="margin-top:10px">יש גם ב${off.map(x=>x.l).join(', ב')}. כתבו לי ואשלח תמונה.</p>`:''}</div>`:''}
 <div class="row"><a class="btn" target="_blank" rel="noopener" href="${FORM+encodeURIComponent(m.c+' - '+v.f)}">בחרנו! למילוי הטופס</a><a class="btn o" target="_blank" rel="noopener" href="${wa(`היי עדי, אהבתי את הדגם ${m.c} (${m.t}${m.V.length>1?', '+v.l:''}) ואשמח לשמוע פרטים`)}">לשאול בוואטסאפ</a></div>
@@ -346,26 +412,26 @@ $('yr').textContent=new Date().getFullYear();
 const GC='https://adigenzer.goatcounter.com/count',gcq=[];
 const track=(path,title,event)=>{const h={path,title,event:!!event};if(track.on)h.referrer='';track.on=true;if(window.goatcounter?.count)window.goatcounter.count(h);else if(gcq.length<50)gcq.push(h)};
 if(location.protocol==='https:'&&!/claude/.test(location.hostname)){window.goatcounter={no_onload:true};const s=document.createElement('script');s.async=true;s.dataset.goatcounter=GC;s.src='https://gc.zgo.at/count.js';s.onload=()=>gcq.splice(0).forEach(h=>window.goatcounter.count(h));document.head.append(s)}
-const TV={home:'עמוד הבית',catalog:'קטלוג',verses:'פסוקים',saved:'השמורים',swipe:'החלקה בין השמורים'};let lastT='';
+const TV={home:'עמוד הבית',catalog:'קטלוג',verses:'פסוקים',saved:'השמורים',swipe:'החלקה בין השמורים',ask:'דף ההתייעצות של אמא'};let lastT='';
 const seen=(v,m)=>{const k=v==='model'?'model-'+m.n:v;if(k===lastT)return;lastT=k;track('/'+k,v==='model'?`דגם ${m.n}: ${m.t} (${m.c})`:TV[v])};
 document.addEventListener('click',e=>{const b=e.target.closest('.hrt');if(b){const m=by[b.dataset.n];if(saved.includes(m.n))track('like-'+m.n,`לב לדגם ${m.n}: ${m.t} (${m.c})`,true);return}
-const h=e.target.closest('a[href]')?.href||'';if(h.startsWith('https://wa.me/'))track('whatsapp','לחיצה על וואטסאפ',true);else if(h.startsWith('https://docs.google.com/forms/'))track('form','לחיצה על מילוי הטופס',true);else if(h.includes('instagram.com/'))track('instagram','לחיצה על אינסטגרם',true);else if(h.includes('facebook.com/'))track('facebook','לחיצה על פייסבוק',true)});
+const h=e.target.closest('a[href]')?.href||'';const tr=e.target.closest('a[data-tr]')?.dataset.tr;if(tr)track(tr,tr==='ask-send'?'שליחה לאמא':'תשובה מאמא',true);else if(h.startsWith('https://wa.me/'))track('whatsapp','לחיצה על וואטסאפ',true);else if(h.startsWith('https://docs.google.com/forms/'))track('form','לחיצה על מילוי הטופס',true);else if(h.includes('instagram.com/'))track('instagram','לחיצה על אינסטגרם',true);else if(h.includes('facebook.com/'))track('facebook','לחיצה על פייסבוק',true)});
 
 /* ניווט */
-const V=['home','verses','catalog','saved','model'];let cur='';
-const go=()=>{const h=decodeURIComponent(location.hash.slice(1)),mm=h.match(/^m-(\d+)$/),v=mm&&by[mm[1]]?'model':V.includes(h)&&h!=='model'?h:'home';
+const V=['home','verses','catalog','swipe','ask','saved','model'];let cur='';
+const go=()=>{const h=decodeURIComponent(location.hash.slice(1)),mm=h.match(/^m-(\d+)$/),aa=/^ask(-\d+)+$/.test(h)?[...new Set(h.split('-').slice(1).map(Number))].filter(n=>by[n]):[],v=aa.length?'ask':mm&&by[mm[1]]?'model':V.includes(h)&&h!=='model'&&h!=='ask'?h:'home';
 if(cur==='catalog'&&v!=='catalog')lastY=lastSeen;
 seen(v,mm&&by[mm[1]]);
 V.forEach(x=>$('v-'+x).hidden=x!==v);const was=cur;cur=v;
 $('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false);
 document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+(v==='model'?'catalog':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-if(v==='model'){const m=by[mm[1]];model(m,pick);pick=null}if(v==='saved')drawSaved();
+if(v==='model'){const m=by[mm[1]];model(m,pick);pick=null}if(v==='saved')drawSaved();if(v==='swipe')newRound();if(v==='ask'){askH=h;askL=aa;drawAsk()}else if(v!=='model')askH='';document.body.classList.toggle('asking',v==='ask');
 document.title=v==='model'?by[mm[1]].t+' · עדי גנזר עינות':'עדי גנזר עינות';
 const sec=(v==='home'||h==='contact')&&h!=='home'&&h&&$(h);
 if(h==='contact'&&was)return;
-if(sec)sec.scrollIntoView({behavior:'instant'});else scrollTo({top:v==='catalog'&&was==='model'?lastY:0,behavior:'instant'});
+if(sec)sec.scrollIntoView({behavior:'instant'});else scrollTo({top:v==='catalog'&&was==='model'?lastY:v==='ask'&&was==='model'?askY:0,behavior:'instant'});
 if(was&&v!=='home')$('v-'+v).querySelector('h2').focus({preventScroll:true})};
-let lastSeen=0;addEventListener('scroll',()=>{if(cur==='catalog'&&!$('v-catalog').hidden&&location.hash==='#catalog')lastSeen=scrollY},{passive:true});
+let lastSeen=0,askY=0;addEventListener('scroll',()=>{if(cur==='ask'&&location.hash.startsWith('#ask'))askY=scrollY;if(cur==='catalog'&&!$('v-catalog').hidden&&location.hash==='#catalog')lastSeen=scrollY},{passive:true});
 $('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
 $('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash)go()});
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false)}});
