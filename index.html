@@ -342,10 +342,20 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-c]')
 
 $('yr').textContent=new Date().getFullYear();
 
+/* מעקב כניסות (GoatCounter): בלי עוגיות ובלי פרטים אישיים. לא פעיל בתצוגה הפרטית */
+const GC='https://adigenzer.goatcounter.com/count',gcq=[];
+const track=(path,title,event)=>{const h={path,title,event:!!event};if(track.on)h.referrer='';track.on=true;if(window.goatcounter?.count)window.goatcounter.count(h);else if(gcq.length<50)gcq.push(h)};
+if(location.protocol==='https:'&&!/claude/.test(location.hostname)){window.goatcounter={no_onload:true};const s=document.createElement('script');s.async=true;s.dataset.goatcounter=GC;s.src='https://gc.zgo.at/count.js';s.onload=()=>gcq.splice(0).forEach(h=>window.goatcounter.count(h));document.head.append(s)}
+const TV={home:'עמוד הבית',catalog:'קטלוג',verses:'פסוקים',saved:'השמורים',swipe:'החלקה בין השמורים'};let lastT='';
+const seen=(v,m)=>{const k=v==='model'?'model-'+m.n:v;if(k===lastT)return;lastT=k;track('/'+k,v==='model'?`דגם ${m.n}: ${m.t} (${m.c})`:TV[v])};
+document.addEventListener('click',e=>{const b=e.target.closest('.hrt');if(b){const m=by[b.dataset.n];if(saved.includes(m.n))track('like-'+m.n,`לב לדגם ${m.n}: ${m.t} (${m.c})`,true);return}
+const h=e.target.closest('a[href]')?.href||'';if(h.startsWith('https://wa.me/'))track('whatsapp','לחיצה על וואטסאפ',true);else if(h.startsWith('https://docs.google.com/forms/'))track('form','לחיצה על מילוי הטופס',true);else if(h.includes('instagram.com/'))track('instagram','לחיצה על אינסטגרם',true);else if(h.includes('facebook.com/'))track('facebook','לחיצה על פייסבוק',true)});
+
 /* ניווט */
 const V=['home','verses','catalog','saved','model'];let cur='';
 const go=()=>{const h=decodeURIComponent(location.hash.slice(1)),mm=h.match(/^m-(\d+)$/),v=mm&&by[mm[1]]?'model':V.includes(h)&&h!=='model'?h:'home';
 if(cur==='catalog'&&v!=='catalog')lastY=lastSeen;
+seen(v,mm&&by[mm[1]]);
 V.forEach(x=>$('v-'+x).hidden=x!==v);const was=cur;cur=v;
 $('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false);
 document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+(v==='model'?'catalog':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
