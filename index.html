@@ -137,6 +137,7 @@ details p{padding:0 0 20px;max-width:64ch;white-space:pre-line}
 .vars button:hover{border-color:var(--beige)}.vars button[aria-pressed=true]{border-color:var(--olive);font-weight:700}
 .info>*+*{margin-top:18px}.info .btn{padding:6px 16px}.info .row{gap:10px}
 .ttl{position:relative;padding-inline-end:58px}.ttl .hrt{top:0;inset-inline-end:0;border:1.5px solid var(--beige)}.ttl .hrt:hover{border-color:var(--olive)}
+.final{border-top:1px solid var(--beige);padding-top:20px}.final p{margin-top:6px}.final .btn{margin-top:14px}
 .note{background:var(--cream);border-radius:6px;padding:14px 18px;font-size:16px}
 .fl{display:none}
 .about{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:36px clamp(28px,6vw,80px);align-items:center;max-width:820px}.about img{order:2;width:100%;border-radius:8px}
@@ -219,7 +220,7 @@ details p{padding:0 0 20px;max-width:64ch;white-space:pre-line}
 </main>
 
 <main id="v-verses" hidden>
-<section class="band top"><div class="in"><h2 tabindex="-1">רעיונות לפסוקים ולציטוטים</h2><p class="lead">כל אלה נבחרו להזמנות של זוגות, והאהובים ביותר מופיעים ראשונים. מצאתם את שלכם? העתיקו אותו והדביקו בטופס הפרטים. אפשר כמובן לבחור גם משהו אחר לגמרי.</p></div></section>
+<section class="band top"><div class="in"><h2 tabindex="-1">רעיונות לפסוקים ולציטוטים</h2><p class="lead">כל אלה נבחרו להזמנות של זוגות, והאהובים ביותר מופיעים ראשונים. מצאתם את שלכם? העתיקו אותו, והדביקו בטופס הפרטים אחרי שתבחרו דגם סופי. אפשר כמובן לבחור גם משהו אחר לגמרי.</p></div></section>
 <div class="tools" id="vt"><div class="in">
 <div class="find"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><input id="vq" type="search" aria-label="חיפוש בפסוקים" placeholder="חיפוש: אהבה, ירושלים, שיר השירים…" autocomplete="off"></div>
 <div class="fil"><span>נושא</span><div class="chips" id="f-g"></div></div></div></div>
@@ -341,8 +342,9 @@ const model=(m,i)=>{const v=m.V.find(x=>x.i===i)||vis(m)[0],off=m.V.filter(x=>!x
 $('v-model').innerHTML=`<section class="band" style="padding-top:16px"><div class="in"><a class="link" href="#${askH||'catalog'}" style="margin-bottom:10px">${askH?'חזרה להזמנות ששלחו לכם':'חזרה לקטלוג'}</a><div class="model"><div class="big"><img class="${v.r?'':'w'}" src="${dir(v.i)}${v.i}${v.r?'f':''}.webp" alt="הזמנה בדגם ${m.c}, ${v.l}"></div>
 <div class="info"><div class="ttl"><button class="hrt" data-n="${m.n}" aria-pressed="false" aria-label="שמירת הדגם ${m.c}">${HEART}</button>${m.u?'':'<em class="new">חדש</em>'}<h2 tabindex="-1">${m.t}</h2><p style="font-size:19px;margin-top:6px">דגם ${m.c}</p></div><p>${m.d}. צורה: ${shape}.</p>
 ${m.V.length>1?`<div><h3>הגרסאות של הדגם</h3>${vis(m).length>1?`<div class="vars">${vis(m).map(x=>`<button data-i="${x.i}" aria-pressed="${x===v}"><img src="${dir(x.i)}${x.i}.webp" width="900" height="600" alt="">${x.l}</button>`).join('')}</div>`:''}${off.length?`<p style="margin-top:10px">יש גם ב${off.map(x=>x.l).join(', ב')}. כתבו לי ואשלח תמונה.</p>`:''}</div>`:''}
-<div class="row"><a class="btn" target="_blank" rel="noopener" href="${FORM+encodeURIComponent(m.c+' - '+v.f)}">בחרנו! למילוי הטופס</a><a class="btn o" target="_blank" rel="noopener" href="${wa(`היי עדי, אהבתי את הדגם ${m.c} (${m.t}${m.V.length>1?', '+v.l:''}) ואשמח לשמוע פרטים`)}">לשאול בוואטסאפ</a></div>
-<p class="note">את הטקסט, הציטוט והרקע בוחרים אתם. רוצים צורה או פונט אחרים? רק תגידו לי מראש. <a href="#verses">לרעיונות לפסוקים</a></p></div></div></div></section>
+<div class="row"><a class="btn" target="_blank" rel="noopener" href="${wa(`היי עדי, אהבתי את הדגם ${m.c} (${m.t}${m.V.length>1?', '+v.l:''}) ואשמח לשמוע פרטים`)}">לשאול בוואטסאפ</a></div>
+<p class="note">את הטקסט, הציטוט והרקע בוחרים אתם. רוצים צורה או פונט אחרים? רק תגידו לי מראש. <a href="#verses">לרעיונות לפסוקים</a></p>
+<div class="final"><h3>בחרתם סופית?</h3><p>את הטופס ממלאים רק אחרי שהחלטתם על הדגם${m.V.length>1?' ועל הגרסה':''}. עדיין מתלבטים? סמנו בלב והמשיכו לחפש, או כתבו לי.</p>${m.V.length>1?`<p><b>הבחירה שלכם: ${m.t}, ${v.l}</b></p>`:''}<a class="btn o" target="_blank" rel="noopener" href="${FORM+encodeURIComponent(m.c+' - '+v.f)}">החלטנו, למילוי הטופס</a></div></div></div></div></section>
 <section class="band cream"><div class="in"><div class="head"><h2>הזמנות דומות</h2></div><ul class="strip">${similar(m,v.i,8)}</ul></div></section>`;
 $('v-model').querySelectorAll('.vars button').forEach(b=>b.onclick=()=>{model(m,b.dataset.i);$('v-model').querySelector(`[data-i="${b.dataset.i}"]`).focus({preventScroll:true})});mark()};
 
@@ -361,7 +363,7 @@ if(f)$('qbox').querySelector('h3').focus({preventScroll:true})};
 $('qbox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('hrt'))return;if(b.dataset.a)A.push(b.dataset.a);else if('back'in b.dataset)A.pop();else if('again'in b.dataset)A=[];quiz(true)});
 
 /* תוכן: מתוך "איך זה עובד" ו"אתם ממליצים" בקאנבה */
-$('steps').innerHTML=[['בוחרים דגם מהקטלוג','אם לא מצאתם משהו בול, תכתבו לי ונמצא יחד משהו שמתאים לכם ❤️'],['ממלאים טופס פרטים','הפסוק שלכם, הנוסח, השמות וכו\'. טופס מסודר וממש קל, אל דאגה 😆 <a href="#verses">לרעיונות לפסוקים</a>'],['אני מכינה סקיצה','עם כל הפרטים שלכם, כדי שתראו בדיוק איך זה יוצא ✨'],['מדייקים יחד','עד שזה מרגיש לכם בול. אני פה כדי שיצא מושלם, ובדיוק כמו שדמיינתם 🤍'],['אישור אחרון','מניסיון, ממליצה תמיד לשלוח גם להורים 🤍'],['בוחרים מוקאפ לרקע','כל רקע שראיתם בתמונות <a href="#catalog">בקטלוג ההזמנות</a>, ואפשר גם לשלוח לי משלכם 🤗'],['יש לנו הזמנה!','תקבלו ממני 2 קבצים: תמונה לשליחה בוואטסאפ, וקובץ להדפסה לבית הדפוס 📲'],['ואם תרצו, סט תואם','תפילה לקהל, פתקים לשולחנות ועוד, באותו עיצוב של ההזמנה 🤗']].map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join('');
+$('steps').innerHTML=[['בוחרים דגם מהקטלוג','אם לא מצאתם משהו בול, תכתבו לי ונמצא יחד משהו שמתאים לכם ❤️'],['החלטתם סופית? ממלאים טופס פרטים','הפסוק שלכם, הנוסח, השמות וכו\'. טופס מסודר וממש קל, אל דאגה 😆 <a href="#verses">לרעיונות לפסוקים</a>'],['אני מכינה סקיצה','עם כל הפרטים שלכם, כדי שתראו בדיוק איך זה יוצא ✨'],['מדייקים יחד','עד שזה מרגיש לכם בול. אני פה כדי שיצא מושלם, ובדיוק כמו שדמיינתם 🤍'],['אישור אחרון','מניסיון, ממליצה תמיד לשלוח גם להורים 🤍'],['בוחרים מוקאפ לרקע','כל רקע שראיתם בתמונות <a href="#catalog">בקטלוג ההזמנות</a>, ואפשר גם לשלוח לי משלכם 🤗'],['יש לנו הזמנה!','תקבלו ממני 2 קבצים: תמונה לשליחה בוואטסאפ, וקובץ להדפסה לבית הדפוס 📲'],['ואם תרצו, סט תואם','תפילה לקהל, פתקים לשולחנות ועוד, באותו עיצוב של ההזמנה 🤗']].map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join('');
 $('faqs').innerHTML=[['מתי כדאי להתחיל?','בדרך כלל שולחים את ההזמנות שבועיים־שלושה לפני החתונה.\nההמלצה שלי? דברו איתי לפחות שבוע לפני הזמן שתרצו לשלוח, כדי שיהיה לנו זמן בנחת לתיקונים ולדיוקים :)'],
 ['תוך כמה זמן יש סקיצה?','בדרך כלל תקבלו ממני את הסקיצה תוך יום־יומיים מהרגע ששלחתם לי את טופס הפרטים המלא ❤️'],
 ['אפשר לעשות שינויים בהזמנה מהקטלוג?','ברור! הרקע (מוקאפ), הטקסט והציטוט לגמרי לבחירתכם 🤭\nיש כמה דברים שחשוב לי לדעת ממש בהתחלה, כדי שלא נצטרך להתאים את כל הרווחים מחדש 😅\n• צורה: תעדכנו אותי מראש אם תרצו מלבן או ריבוע, אחרת ממה שמופיע בקטלוג.\n• פונט: בחרתי את הפונטים והצבעים שלדעתי הכי מחמיאים להזמנה, אבל אפשר לשנות אותם. רק עדיף שתגידו לי מראש.'],
